@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="box">
+    <h1>Register</h1>
+
+    <form method="post">
+        <input type="text" name="name" placeholder="Name" required="required" />
+        <input type="email" name="email" placeholder="Email" required="required" />
+        <input type="password" name="password" placeholder="Password" required="required" />
+        <button type="submit" class="btn btn-primary btn-block btn-large">Sign me up.</button>
+    </form>
+
+    <div class="text-center mt-3">
+        {# Pass the 'next' URL parameter to the login route for seamless session continuation. #}
+        <a href="{{ url_for('login', next=request.args.get('next')) }}">
+            Have an account? Log in!
+        </a>
+    </div>
+</div>
+{% endblock %}

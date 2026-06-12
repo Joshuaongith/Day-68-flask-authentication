@@ -1,0 +1,20 @@
+# Local Environment Variables (CRITICAL: Contains your SECRET_KEY)
+.env
+
+# Database Files
+*.db
+*.sqlite3
+instance/
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# IDE Settings (VS Code, PyCharm, etc.)
+.vscode/
+.idea/

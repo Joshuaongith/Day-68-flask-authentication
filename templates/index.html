@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="box">
+  <h1>Flask Authentication</h1>
+
+   {# Dynamic UI rendering based on the user's authentication state utilizing Flask-Login's current_user proxy. #}
+   {% if current_user.is_authenticated %}
+        <p>Hello, {{ current_user.name }}! You are already logged in.</p>
+        <a href="{{ url_for('secrets') }}" class="btn btn-primary">Go to Secrets</a>
+   {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-block btn-large">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-secondary btn-block btn-large">Register</a>
+   {% endif %}
+</div>
+{% endblock %}
